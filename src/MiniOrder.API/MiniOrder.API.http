@@ -1,0 +1,6 @@
+@MiniOrder.API_HostAddress = http://localhost:5234
+
+GET {{MiniOrder.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

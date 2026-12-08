@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MiniOrder.API/MiniOrder.API.csproj" />
+    <Project Path="src/MiniOrder.Application/MiniOrder.Application.csproj" />
+    <Project Path="src/MiniOrder.Domain/MiniOrder.Domain.csproj" />
+    <Project Path="src/MiniOrder.Infrastructure/MiniOrder.Infrastructure.csproj" />
+  </Folder>
+</Solution>
