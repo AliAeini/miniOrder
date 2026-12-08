@@ -1,7 +1,7 @@
 # T-002 — Docker Compose skeleton
 
 ## Status
-🚧 done
+✅ Done
 
 ## Goal
 Create a `docker-compose.yml` that brings up the supporting infrastructure for MiniOrder:
@@ -36,13 +36,13 @@ This task establishes the local development environment so that subsequent tasks
    - RabbitMQ management UI is reachable at `http://localhost:15672` (guest/guest).
 
 ## Acceptance criteria
-- [ ] `docker compose up -d` starts three containers without errors.
-- [ ] `docker compose ps` shows all three as `healthy`.
-- [ ] PostgreSQL is reachable on `localhost:5432` with the configured credentials.
-- [ ] Redis responds to `PING` on `localhost:6379`.
-- [ ] RabbitMQ management UI is reachable at `http://localhost:15672`.
-- [ ] `docker compose down` stops and removes containers cleanly.
-- [ ] `README.md` documents the services and ports.
+- [*] `docker compose up -d` starts three containers without errors.
+- [*] `docker compose ps` shows all three as `healthy`.
+- [*] PostgreSQL is reachable on `localhost:5432` with the configured credentials.
+- [*] Redis responds to `PING` on `localhost:6379`.
+- [*] RabbitMQ management UI is reachable at `http://localhost:15672`.
+- [*] `docker compose down` stops and removes containers cleanly.
+- [*] `README.md` documents the services and ports.
 
 ## Architectural decisions
 - **Why PostgreSQL and not SQL Server?** PostgreSQL is open-source, runs well in Docker on
@@ -56,4 +56,12 @@ This task establishes the local development environment so that subsequent tasks
   infrastructure to be ready via `depends_on: condition: service_healthy`.
 
 ## Outcome
-<Filled in after completion.>
+- `docker-compose.yml` created with three services: PostgreSQL 16, Redis 7, RabbitMQ 3-management.
+- Named volume `postgres_data` for persistence.
+- Dedicated bridge network `miniorder-network`.
+- Health checks configured for all three services.
+- `README.md` updated with a "Services" table (ports and credentials).
+- Verified: `docker compose up -d` starts all three containers as `healthy`.
+- PostgreSQL 16.16 verified via `psql`.
+- Redis verified via `PING` → `PONG`.
+- RabbitMQ management UI verified at `http://localhost:15672`.
